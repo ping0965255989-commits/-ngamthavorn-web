@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ngamthavorn.ngamthavorn.workers.dev/sitemap.xml
