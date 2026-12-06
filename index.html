@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2F3D35">
 <link rel="apple-touch-icon" href="/logo.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "บริษัท งามถาวร จำกัด", "alternateName": "NGAM THAVORN CO., LTD.", "url": "https://ngamthavorn.ngamthavorn.workers.dev/", "logo": "https://ngamthavorn.ngamthavorn.workers.dev/logo.png", "image": "https://ngamthavorn.ngamthavorn.workers.dev/og-image.jpg", "description": "บริษัท งามถาวร จำกัด (NGAM THAVORN CO., LTD.) รับออกแบบและตกแต่งภายในแบบครบวงจร ดูแลตั้งแต่ออกแบบจนส่งมอบงาน ติดต่อผ่าน LINE, Messenger หรือโทร", "telephone": "+66812345678", "address": {"@type": "PostalAddress", "streetAddress": "", "addressLocality": "", "addressRegion": "", "postalCode": "", "addressCountry": "TH"}, "areaServed": "TH", "knowsAbout": ["ตกแต่งภายใน", "ออกแบบภายใน", "Interior design", "Interior decoration"], "sameAs": ["https://m.me/yourpage", "https://line.me/R/ti/p/@yourline"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "บริษัท งามถาวร จำกัด", "alternateName": "NGAM THAVORN CO., LTD.", "url": "https://ngamthavorn.ngamthavorn.workers.dev/", "logo": "https://ngamthavorn.ngamthavorn.workers.dev/logo.png", "image": "https://ngamthavorn.ngamthavorn.workers.dev/og-image.jpg", "description": "บริษัท งามถาวร จำกัด (NGAM THAVORN CO., LTD.) รับออกแบบและตกแต่งภายในแบบครบวงจร ดูแลตั้งแต่ออกแบบจนส่งมอบงาน ติดต่อผ่าน LINE, Messenger หรือโทร", "telephone": "+66882965589", "address": {"@type": "PostalAddress", "streetAddress": "", "addressLocality": "", "addressRegion": "", "postalCode": "", "addressCountry": "TH"}, "areaServed": "TH", "knowsAbout": ["ตกแต่งภายใน", "ออกแบบภายใน", "Interior design", "Interior decoration"], "sameAs": ["https://line.me/ti/p/~0882965589"]}</script>
 
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"งามถาวร","alternateName":"บริษัท งามถาวร จำกัด","url":"https://ngamthavorn.ngamthavorn.workers.dev/"}</script>
@@ -404,8 +404,8 @@ body.editing [data-edit]{outline:1.5px dashed rgba(166,95,62,.75);outline-offset
 
 <!-- 3 ไอคอนลอย: แสดงตลอด กดแล้วพาไปส่วน "ติดต่อเรา" -->
 <div class="fab" aria-label="ติดต่อด่วน">
-  <a href="#contact" class="tel" aria-label="โทร"><svg><use href="#i-phone"/></svg></a>
-  <a href="#contact" class="line" aria-label="LINE"><svg><use href="#i-line"/></svg></a>
+  <a href="tel:0882965589" class="tel" aria-label="โทร 088-296-5589"><svg><use href="#i-phone"/></svg></a>
+  <a href="https://line.me/ti/p/~0882965589" target="_blank" rel="noopener" class="line" aria-label="LINE"><svg><use href="#i-line"/></svg></a>
   <a href="#contact" class="msg" aria-label="Messenger"><svg><use href="#i-msg"/></svg></a>
 </div>
 
@@ -425,10 +425,10 @@ body.editing [data-edit]{outline:1.5px dashed rgba(166,95,62,.75);outline-offset
    ตั้งค่าข้อมูลติดต่อ (แก้ตรงนี้)
    ========================================================= */
 const CONTACT = {
-  phone:    "0812345678",                 // เบอร์โทร (กดแล้วโทรออก)
-  phoneShow:"081-234-5678",
-  lineId:   "@yourline",                  // LINE Official Account ID
-  messenger:"yourpage"                    // ชื่อเพจ Facebook (m.me/ชื่อเพจ)
+  phone:    "0882965589",                 // เบอร์โทร (กดแล้วโทรออก)
+  phoneShow:"088-296-5589",
+  lineId:   "0882965589",                 // LINE ID
+  messenger:""                    // ชื่อเพจ Facebook (m.me/ชื่อเพจ)
 };
 
 /* บริการ 3 รายการ — แก้ชื่อ/รายละเอียดได้ */
@@ -462,10 +462,11 @@ $("#workGrid").innerHTML = TONES.map((t,i)=>`
     <figcaption><b>ผลงานที่ ${i+1}</b>รายละเอียดสั้น ๆ</figcaption></figure>`).join("");
 
 /* ข้อมูลติดต่อ */
-const lineUrl="https://line.me/R/ti/p/"+encodeURIComponent(CONTACT.lineId);
+const lineUrl="https://line.me/ti/p/~"+encodeURIComponent(CONTACT.lineId);
 const msgUrl ="https://m.me/"+CONTACT.messenger;
 $$(".js-line").forEach(a=>a.href=lineUrl); $(".js-line-text").textContent=CONTACT.lineId;
-$$(".js-msg").forEach(a=>a.href=msgUrl);  $(".js-msg-text").textContent="m.me/"+CONTACT.messenger;
+if(CONTACT.messenger){$$(".js-msg,.fab .msg").forEach(a=>a.href=msgUrl);$(".js-msg-text").textContent="m.me/"+CONTACT.messenger}else{$$(".js-msg,.fab .msg").forEach(a=>a.remove())}
+$$(".fab .tel").forEach(a=>a.href="tel:"+CONTACT.phone);$$(".fab .line").forEach(a=>{a.href=lineUrl;a.target="_blank";a.rel="noopener"});
 $$(".js-tel").forEach(a=>a.href="tel:"+CONTACT.phone); $(".js-tel-text").textContent=CONTACT.phoneShow;
 $("#yr").textContent=new Date().getFullYear();
 
